@@ -1,5 +1,4 @@
 ---
-import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -32,7 +31,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:description" content={description} />
 	</head>
 	<body>
-		<Nav />
 		<slot />
 		<Footer />
 	</body>
