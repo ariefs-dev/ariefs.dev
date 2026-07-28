@@ -2,7 +2,6 @@
 title: "Why I Switched My Home Studio Setup"
 description: "A short walkthrough of moving from an all-in-one interface to a modular rack, and what actually changed."
 date: 2026-07-10
-category: music
 tags: ["gear", "recording"]
 draft: false
 ---

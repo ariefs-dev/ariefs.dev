@@ -8,12 +8,8 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 );
 ---
 
-<BaseLayout
-	title="ariefs.dev"
-	description="Notes on tech, lifestyle, and music from Arief."
->
+<BaseLayout title="ariefs.dev" description="Notes from Arief.">
 	<h1>ariefs.dev</h1>
-	<p>Tech, lifestyle, and music — written down.</p>
 	<section>
 		{posts.map((post) => <PostCard post={post} />)}
 	</section>

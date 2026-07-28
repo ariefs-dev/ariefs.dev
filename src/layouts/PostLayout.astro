@@ -5,11 +5,10 @@ interface Props {
 	title: string;
 	description: string;
 	date: Date;
-	category: string;
 	tags: string[];
 }
 
-const { title, description, date, category, tags } = Astro.props;
+const { title, description, date, tags } = Astro.props;
 const formattedDate = date.toLocaleDateString('en-US', {
 	year: 'numeric',
 	month: 'long',
@@ -23,8 +22,6 @@ const formattedDate = date.toLocaleDateString('en-US', {
 			<h1>{title}</h1>
 			<p class="meta">
 				<time datetime={date.toISOString()}>{formattedDate}</time>
-				<span>·</span>
-				<a href={`/${category}`}>{category}</a>
 			</p>
 			{
 				tags.length > 0 && (

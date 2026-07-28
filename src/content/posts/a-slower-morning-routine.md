@@ -2,7 +2,6 @@
 title: "A Slower Morning Routine"
 description: "What changed after I stopped checking my phone before getting out of bed."
 date: 2026-07-20
-category: lifestyle
 tags: ["habits"]
 draft: false
 ---

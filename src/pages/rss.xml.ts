@@ -9,14 +9,14 @@ export async function GET(context: APIContext) {
 
 	return rss({
 		title: 'ariefs.dev',
-		description: 'Notes on tech, lifestyle, and music from Arief.',
+		description: 'Notes from Arief.',
 		site: context.site!,
 		items: posts.map((post) => ({
 			title: post.data.title,
 			description: post.data.description,
 			pubDate: post.data.date,
 			link: `/posts/${post.id}/`,
-			categories: [post.data.category, ...post.data.tags],
+			categories: post.data.tags,
 		})),
 	});
 }

@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, date, category } = post.data;
+const { title, description, date, tags } = post.data;
 const formattedDate = date.toLocaleDateString('en-US', {
 	year: 'numeric',
 	month: 'long',
@@ -18,10 +18,17 @@ const formattedDate = date.toLocaleDateString('en-US', {
 	<a class="title" href={`/posts/${post.id}`}>{title}</a>
 	<p class="meta">
 		<time datetime={date.toISOString()}>{formattedDate}</time>
-		<span>·</span>
-		<a href={`/${category}`}>{category}</a>
 	</p>
 	<p class="description">{description}</p>
+	{
+		tags.length > 0 && (
+			<ul class="tags">
+				{tags.map((tag) => (
+					<li>{tag}</li>
+				))}
+			</ul>
+		)
+	}
 </article>
 
 <style>
@@ -50,5 +57,20 @@ const formattedDate = date.toLocaleDateString('en-US', {
 	.description {
 		margin: 0;
 		color: #333;
+	}
+
+	.tags {
+		list-style: none;
+		display: flex;
+		gap: 0.5rem;
+		padding: 0;
+		margin: 0.5rem 0 0;
+		font-size: 0.8rem;
+	}
+
+	.tags li {
+		background: #f0f0f0;
+		border-radius: 999px;
+		padding: 0.15rem 0.7rem;
 	}
 </style>
