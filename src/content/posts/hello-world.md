@@ -3,7 +3,7 @@ title: "Hello, World"
 description: "After putting it off for way too long, this blog finally exists."
 date: 2026-07-28
 image: "/images/hello-world-hero.svg"
-tags: ["meta", "hello-world"]
+tags: ["meta", "hello-world", "first-post", "blogging", "personal"]
 draft: false
 ---
 
