@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+	for (const tag of post.data.tags) {
+		tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+	}
+}
+
+const tags = [...tagCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+---
+
+<BaseLayout title="Tags · ariefs.dev" description="Browse posts by tag.">
+	<BackLink />
+	<h1>Tags</h1>
+	<ul class="tag-list">
+		{
+			tags.map(([tag, count]) => (
+				<li>
+					<a href={`/tags/${tag}/`}>{tag}</a>
+					<span class="count">{count}</span>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>
+
+<style>
+	.tag-list {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+
+	.tag-list li {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		padding: 0.75rem 0;
+		border-bottom: 1px solid #e5e5e5;
+	}
+
+	.tag-list a {
+		font-size: 1.05rem;
+		text-decoration: none;
+		color: #1a1a1a;
+	}
+
+	.tag-list a:hover {
+		text-decoration: underline;
+	}
+
+	.count {
+		color: #555;
+		font-size: 0.85rem;
+	}
+</style>

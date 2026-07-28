@@ -9,7 +9,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 ---
 
 <BaseLayout title="ariefs.dev" description="Notes from Arief.">
-	<h1>ariefs.dev</h1>
+	<h1>ariefs</h1>
 	<section>
 		{posts.map((post) => <PostCard post={post} />)}
 	</section>

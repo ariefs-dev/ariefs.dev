@@ -1,0 +1,25 @@
+---
+interface Props {
+	href?: string;
+	label?: string;
+}
+
+const { href = '/', label = '← Back to home' } = Astro.props;
+---
+
+<p class="back-link"><a href={href}>{label}</a></p>
+
+<style>
+	.back-link {
+		margin: 0 0 1.25rem;
+		font-size: 0.9rem;
+	}
+
+	.back-link a {
+		text-decoration: none;
+	}
+
+	.back-link a:hover {
+		text-decoration: underline;
+	}
+</style>

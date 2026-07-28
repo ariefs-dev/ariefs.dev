@@ -24,7 +24,9 @@ const formattedDate = date.toLocaleDateString('en-US', {
 		tags.length > 0 && (
 			<ul class="tags">
 				{tags.map((tag) => (
-					<li>{tag}</li>
+					<li>
+						<a href={`/tags/${tag}/`}>{tag}</a>
+					</li>
 				))}
 			</ul>
 		)
@@ -71,6 +73,17 @@ const formattedDate = date.toLocaleDateString('en-US', {
 	.tags li {
 		background: #f0f0f0;
 		border-radius: 999px;
+		padding: 0;
+	}
+
+	.tags li a {
+		display: block;
 		padding: 0.15rem 0.7rem;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.tags li a:hover {
+		text-decoration: underline;
 	}
 </style>
