@@ -1,15 +1,22 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 
+interface PostLink {
+	slug: string;
+	title: string;
+}
+
 interface Props {
 	title: string;
 	description: string;
 	date: Date;
 	tags: string[];
 	image?: string;
+	olderPost?: PostLink;
+	newerPost?: PostLink;
 }
 
-const { title, description, date, tags, image } = Astro.props;
+const { title, description, date, tags, image, olderPost, newerPost } = Astro.props;
 const formattedDate = date.toLocaleDateString('en-US', {
 	year: 'numeric',
 	month: 'long',
@@ -19,6 +26,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 
 <BaseLayout title={title} description={description} type="article">
 	<article>
+		<p class="back-link"><a href="/">← Back to home</a></p>
 		{image && <img class="hero" src={image} alt={title} />}
 		<header>
 			<h1>{title}</h1>
@@ -38,10 +46,49 @@ const formattedDate = date.toLocaleDateString('en-US', {
 		<div class="content">
 			<slot />
 		</div>
+		{
+			(olderPost || newerPost) && (
+				<nav class="post-nav" aria-label="Post navigation">
+					<span>
+						{olderPost && <a href={`/posts/${olderPost.slug}`}>← {olderPost.title}</a>}
+					</span>
+					<span>
+						{newerPost && <a href={`/posts/${newerPost.slug}`}>{newerPost.title} →</a>}
+					</span>
+				</nav>
+			)
+		}
 	</article>
 </BaseLayout>
 
 <style>
+	.back-link {
+		margin: 0 0 1.25rem;
+		font-size: 0.9rem;
+	}
+
+	.back-link a {
+		text-decoration: none;
+	}
+
+	.back-link a:hover {
+		text-decoration: underline;
+	}
+
+	.post-nav {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid #e5e5e5;
+		font-size: 0.9rem;
+	}
+
+	.post-nav span:last-child {
+		text-align: right;
+	}
+
 	.hero {
 		width: 100%;
 		height: auto;
