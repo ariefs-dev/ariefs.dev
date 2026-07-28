@@ -2,7 +2,7 @@
 title: "Building This Blog With Astro"
 description: "Notes on why I picked Astro and Cloudflare Pages for a simple Markdown-based blog."
 date: 2026-07-15
-tags: ["astro", "cloudflare", "static-sites"]
+tags: ["astro", "cloudflare", "static-sites", "web-development", "markdown"]
 draft: false
 ---
 
