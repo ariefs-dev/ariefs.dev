@@ -1,0 +1,66 @@
+---
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/tech', label: 'Tech' },
+	{ href: '/lifestyle', label: 'Lifestyle' },
+	{ href: '/music', label: 'Music' },
+];
+
+const current = Astro.url.pathname;
+---
+
+<nav>
+	<a class="brand" href="/">ariefs.dev</a>
+	<ul>
+		{
+			links.map((link) => (
+				<li>
+					<a href={link.href} aria-current={current === link.href ? 'page' : undefined}>
+						{link.label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+		padding-bottom: 1.5rem;
+		margin-bottom: 1.5rem;
+		border-bottom: 1px solid #e5e5e5;
+	}
+
+	.brand {
+		font-weight: 700;
+		text-decoration: none;
+		color: #1a1a1a;
+	}
+
+	ul {
+		list-style: none;
+		display: flex;
+		gap: 1.25rem;
+		padding: 0;
+		margin: 0;
+	}
+
+	a {
+		text-decoration: none;
+		color: #333;
+	}
+
+	a[aria-current='page'] {
+		color: #1a5fb4;
+		font-weight: 600;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

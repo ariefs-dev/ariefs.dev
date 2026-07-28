@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (
+	await getCollection('posts', ({ data }) => !data.draft && data.category === 'tech')
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Tech · ariefs.dev" description="Tech posts from Arief.">
+	<h1>Tech</h1>
+	<section>
+		{posts.map((post) => <PostCard post={post} />)}
+	</section>
+</BaseLayout>

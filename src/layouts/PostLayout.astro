@@ -1,0 +1,69 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	date: Date;
+	category: string;
+	tags: string[];
+}
+
+const { title, description, date, category, tags } = Astro.props;
+const formattedDate = date.toLocaleDateString('en-US', {
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description} type="article">
+	<article>
+		<header>
+			<h1>{title}</h1>
+			<p class="meta">
+				<time datetime={date.toISOString()}>{formattedDate}</time>
+				<span>·</span>
+				<a href={`/${category}`}>{category}</a>
+			</p>
+			{
+				tags.length > 0 && (
+					<ul class="tags">
+						{tags.map((tag) => (
+							<li>{tag}</li>
+						))}
+					</ul>
+				)
+			}
+		</header>
+		<div class="content">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.meta {
+		color: #555;
+		font-size: 0.9rem;
+	}
+
+	.tags {
+		list-style: none;
+		display: flex;
+		gap: 0.5rem;
+		padding: 0;
+		margin: 0.5rem 0 1.5rem;
+		font-size: 0.85rem;
+	}
+
+	.tags li {
+		background: #f0f0f0;
+		border-radius: 999px;
+		padding: 0.15rem 0.7rem;
+	}
+
+	.content :global(img) {
+		max-width: 100%;
+	}
+</style>
