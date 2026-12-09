@@ -41,3 +41,10 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Writing posts (Keystatic)
+
+Run `astro dev --background` and open http://127.0.0.1:4321/keystatic for a
+visual editor. It reads and writes the Markdown files in `src/content/posts/`
+directly (local mode), and hero images go to `public/images/`. Keystatic
+loads only in dev, so production builds stay fully static.
