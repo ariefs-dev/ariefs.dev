@@ -1,16 +1,18 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import markdoc from '@astrojs/markdoc';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 
-// Keystatic (the /keystatic editor) runs only during `astro dev`.
-// Production builds stay fully static, so Cloudflare deploys don't change.
+// Posts are Markdoc (.mdoc), the format Keystatic edits natively.
+// Keystatic (the /keystatic editor) runs only during `astro dev`;
+// production builds stay fully static.
 const isDev = process.argv.includes('dev');
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://ariefs.dev',
-	integrations: isDev ? [react(), keystatic()] : [],
+	integrations: [markdoc({ typographer: true }), ...(isDev ? [react(), keystatic()] : [])],
 	vite: {
 		// pnpm's strict layout stops Vite from auto pre-bundling react-dom/client
 		// (CommonJS), which leaves the Keystatic admin blank. Pre-bundle it explicitly.

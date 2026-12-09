@@ -45,6 +45,6 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 ## Writing posts (Keystatic)
 
 Run `astro dev --background` and open http://127.0.0.1:4321/keystatic for a
-visual editor. It reads and writes the Markdown files in `src/content/posts/`
+visual editor. It reads and writes the Markdoc (`.mdoc`) files in `src/content/posts/`
 directly (local mode), and hero images go to `public/images/`. Keystatic
 loads only in dev, so production builds stay fully static.

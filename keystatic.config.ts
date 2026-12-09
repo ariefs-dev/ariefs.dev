@@ -27,7 +27,7 @@ export default config({
 					itemLabel: (props) => props.value,
 				}),
 				draft: fields.checkbox({ label: 'Draft', defaultValue: false }),
-				content: fields.markdoc({ label: 'Content', extension: 'md' }),
+				content: fields.markdoc({ label: 'Content' }),
 			},
 		}),
 	},

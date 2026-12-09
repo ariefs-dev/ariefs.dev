@@ -12,11 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdoc": "^2.1.6",
     "@astrojs/react": "^7.1.9",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
-    "astro": "^7.1.4",
+    "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
