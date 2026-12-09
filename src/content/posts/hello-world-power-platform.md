@@ -1,5 +1,5 @@
 ---
-title: "Hello, World — Power Platform Edition"
+title: "Hello, World! Power Platform Edition"
 description: "A newcomer's map of Dynamics 365 and the Power Platform, plus your first model-driven app in about thirty minutes."
 date: 2026-12-09
 image: "/images/hello-power-platform-hero.svg"
