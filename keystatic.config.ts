@@ -17,10 +17,10 @@ export default config({
 				title: fields.slug({ name: { label: 'Title' } }),
 				description: fields.text({ label: 'Description', multiline: true, validation: { isRequired: true } }),
 				date: fields.date({ label: 'Date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
-				image: fields.image({
-					label: 'Hero image',
-					directory: 'public/images',
-					publicPath: '/images/',
+				// Path to a file in public/images, e.g. /images/my-post-hero.svg
+				image: fields.text({
+					label: 'Hero image path',
+					description: 'Put the file in public/images, then enter /images/<file name>',
 				}),
 				tags: fields.array(fields.text({ label: 'Tag' }), {
 					label: 'Tags',

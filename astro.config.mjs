@@ -11,4 +11,11 @@ const isDev = process.argv.includes('dev');
 export default defineConfig({
 	site: 'https://ariefs.dev',
 	integrations: isDev ? [react(), keystatic()] : [],
+	vite: {
+		// pnpm's strict layout stops Vite from auto pre-bundling react-dom/client
+		// (CommonJS), which leaves the Keystatic admin blank. Pre-bundle it explicitly.
+		optimizeDeps: {
+			include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
+		},
+	},
 });
