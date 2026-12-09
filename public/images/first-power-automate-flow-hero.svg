@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#eef2f7" />
+			<stop offset="100%" stop-color="#dde6f0" />
+		</linearGradient>
+		<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+			<path d="M0,0 L10,5 L0,10 z" fill="#8a96a8" />
+		</marker>
+	</defs>
+
+	<rect width="1200" height="630" fill="url(#bg)" />
+
+	<!-- trigger -->
+	<rect x="370" y="60" width="460" height="92" rx="10" fill="#ffffff" stroke="#c9d3de" />
+	<rect x="370" y="60" width="8" height="92" rx="4" fill="#0b8a5f" />
+	<text x="400" y="96" font-family="system-ui, sans-serif" font-size="15" fill="#6b7686">TRIGGER · Dataverse</text>
+	<text x="400" y="128" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#1f2a44">When a Greeting row is added</text>
+
+	<line x1="600" y1="152" x2="600" y2="200" stroke="#8a96a8" stroke-width="2" marker-end="url(#arrow)" />
+
+	<!-- get account -->
+	<rect x="370" y="206" width="460" height="92" rx="10" fill="#ffffff" stroke="#c9d3de" />
+	<rect x="370" y="206" width="8" height="92" rx="4" fill="#0b8a5f" />
+	<text x="400" y="242" font-family="system-ui, sans-serif" font-size="15" fill="#6b7686">ACTION · Dataverse</text>
+	<text x="400" y="274" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#1f2a44">Get the related Account</text>
+
+	<line x1="600" y1="298" x2="600" y2="346" stroke="#8a96a8" stroke-width="2" marker-end="url(#arrow)" />
+
+	<!-- condition -->
+	<rect x="420" y="352" width="360" height="70" rx="10" fill="#ffffff" stroke="#c9d3de" />
+	<text x="600" y="395" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#1f2a44">Is Favorite = Yes?</text>
+
+	<path d="M480 422 L330 480" stroke="#8a96a8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+	<path d="M720 422 L870 480" stroke="#8a96a8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+	<text x="380" y="448" font-family="system-ui, sans-serif" font-size="15" fill="#0b8a5f">yes</text>
+	<text x="800" y="448" font-family="system-ui, sans-serif" font-size="15" fill="#b3412e">no</text>
+
+	<!-- branches -->
+	<rect x="110" y="486" width="440" height="92" rx="10" fill="#ffffff" stroke="#c9d3de" />
+	<rect x="110" y="486" width="8" height="92" rx="4" fill="#5b5fc7" />
+	<text x="140" y="522" font-family="system-ui, sans-serif" font-size="15" fill="#6b7686">ACTION · Microsoft Teams</text>
+	<text x="140" y="554" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#1f2a44">"Halo, Dunia" ⭐ for Contoso</text>
+
+	<rect x="650" y="486" width="440" height="92" rx="10" fill="#ffffff" stroke="#c9d3de" stroke-dasharray="6 5" />
+	<text x="680" y="540" font-family="system-ui, sans-serif" font-size="19" fill="#8a96a8">Do nothing</text>
+</svg>
