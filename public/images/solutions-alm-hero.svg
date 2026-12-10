@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#eef2f7" />
+			<stop offset="100%" stop-color="#dde6f0" />
+		</linearGradient>
+		<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+			<path d="M0,0 L10,5 L0,10 z" fill="#8a96a8" />
+		</marker>
+	</defs>
+
+	<rect width="1200" height="630" fill="url(#bg)" />
+
+	<!-- environments -->
+	<g font-family="system-ui, sans-serif">
+		<rect x="90" y="200" width="270" height="230" rx="14" fill="#ffffff" stroke="#c9d3de" />
+		<rect x="90" y="200" width="270" height="52" rx="14" fill="#2f8f5b" />
+		<rect x="90" y="232" width="270" height="20" fill="#2f8f5b" />
+		<text x="225" y="234" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">Dev</text>
+		<text x="225" y="300" text-anchor="middle" font-size="17" fill="#45506a">Unmanaged</text>
+		<text x="225" y="326" text-anchor="middle" font-size="15" fill="#8a96a8">you build here</text>
+
+		<rect x="465" y="200" width="270" height="230" rx="14" fill="#ffffff" stroke="#c9d3de" />
+		<rect x="465" y="200" width="270" height="52" rx="14" fill="#e0a100" />
+		<rect x="465" y="232" width="270" height="20" fill="#e0a100" />
+		<text x="600" y="234" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">Test</text>
+		<text x="600" y="300" text-anchor="middle" font-size="17" fill="#45506a">Managed</text>
+		<text x="600" y="326" text-anchor="middle" font-size="15" fill="#8a96a8">people try it here</text>
+
+		<rect x="840" y="200" width="270" height="230" rx="14" fill="#ffffff" stroke="#c9d3de" />
+		<rect x="840" y="200" width="270" height="52" rx="14" fill="#b3412e" />
+		<rect x="840" y="232" width="270" height="20" fill="#b3412e" />
+		<text x="975" y="234" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">Prod</text>
+		<text x="975" y="300" text-anchor="middle" font-size="17" fill="#45506a">Managed</text>
+		<text x="975" y="326" text-anchor="middle" font-size="15" fill="#8a96a8">hands off</text>
+	</g>
+
+	<!-- package boxes -->
+	<g>
+		<rect x="190" y="352" width="70" height="52" rx="6" fill="#f3e3c3" stroke="#c9a46a" />
+		<line x1="225" y1="352" x2="225" y2="404" stroke="#c9a46a" stroke-width="3" />
+		<rect x="565" y="352" width="70" height="52" rx="6" fill="#f3e3c3" stroke="#c9a46a" />
+		<line x1="600" y1="352" x2="600" y2="404" stroke="#c9a46a" stroke-width="3" />
+		<rect x="940" y="352" width="70" height="52" rx="6" fill="#f3e3c3" stroke="#c9a46a" />
+		<line x1="975" y1="352" x2="975" y2="404" stroke="#c9a46a" stroke-width="3" />
+	</g>
+
+	<line x1="370" y1="315" x2="452" y2="315" stroke="#8a96a8" stroke-width="3" marker-end="url(#arrow)" />
+	<line x1="745" y1="315" x2="827" y2="315" stroke="#8a96a8" stroke-width="3" marker-end="url(#arrow)" />
+
+	<text x="600" y="130" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#1f2a44">HelloWorld_1_0_0_2_managed.zip</text>
+</svg>

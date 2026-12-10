@@ -1,0 +1,182 @@
+---
+title: "Solutions and ALM: Moving Your App from Dev to Prod Without Breaking It"
+description: "A beginner's guide to Power Platform solutions: managed vs unmanaged, publishers, layers, environment variables, and shipping the Hello World app to a second environment."
+date: 2026-12-10
+image: "/images/solutions-alm-hero.svg"
+tags: ["solutions", "alm", "power-platform", "dataverse", "dynamics-365", "pac-cli", "beginners"]
+draft: false
+---
+
+Every post in this series has repeated one rule: **always build inside a solution.** We built the [Hello World app](/posts/hello-world-power-platform/) in a solution, put the [Power Automate flow](/posts/first-power-automate-flow/) in it, and created the [security role](/posts/dataverse-security-roles/) there too. I never really explained why.
+
+This post is the why. Everything so far has lived in one developer environment, where you're the admin and nothing is at stake. Real projects have at least three environments, real users in one of them, and the very real problem of getting your changes from "works on my environment" to "works in production" without breaking anything on the way.
+
+That process is called **ALM**, application lifecycle management. It sounds corporate, and it is a bit, but the core idea is simple: **build in one place, test in another, and only ever ship to production in a controlled package.** In the Power Platform, that package is a solution.
+
+## What a solution actually is
+
+A **solution** is a container for customizations: tables, columns, forms, views, apps, flows, security roles, and more. You can export it as a `.zip` file and import it into another environment, and everything inside it comes along.
+
+When you open your Hello World solution, you should see roughly:
+
+| Component | From which post |
+|---|---|
+| Greeting table (with its columns, forms, views) | Hello World |
+| Hello World App (model-driven app) | Hello World |
+| Greeting – notify on favorite (cloud flow) | Power Automate |
+| Connection references for Dataverse and Teams | Power Automate |
+| Greeting Contributor (security role) | Security roles |
+
+Notice what's *not* in that list: the **Account** table. Your Greeting table has a lookup to Account, but Account is a standard table that already exists in every environment. The solution only needs to carry *your* changes. This is the first ALM habit: **a solution should contain what you changed, not everything you touched.**
+
+## The three ideas you need
+
+### 1. Unmanaged vs. managed
+
+This is the big one.
+
+- An **unmanaged** solution is the editable version. It's what you work with in Dev. You can add things, change things, delete things.
+- A **managed** solution is the locked, packaged version. It's what you install in Test and Prod. Its components can't be edited directly in that environment, and if you delete the solution, its components go with it.
+
+The rule nearly every team follows: **unmanaged in Dev, managed everywhere else.** You make changes in Dev, export a managed solution, and import it downstream. Nobody customizes Test or Prod directly.
+
+Why so strict? Because the moment someone "just quickly fixes a form in Prod," Prod no longer matches Dev. The next deployment either overwrites that fix or gets blocked by it, and nobody remembers what changed or why.
+
+### 2. Publishers and prefixes
+
+Every solution has a **publisher**, which is where the `hw_` prefix from the first post came from. The publisher is your identity in the environment: everything your solution creates is named with its prefix, and managed solutions from the same publisher can upgrade each other.
+
+Pick one publisher for your project or company, give it a short meaningful prefix, and **use it everywhere**. Two publishers for one project leads to confusion over which one owns a component.
+
+### 3. Layers
+
+When several solutions touch the same component, Dataverse stacks them in **layers**. Think of transparent sheets laid on top of each other:
+
+- At the bottom is the **system** layer: Microsoft's original definition of, say, the Account form.
+- Above it, each **managed solution** that changes that form adds a layer, in the order they were installed.
+- At the very top is the **unmanaged (active) layer**: any direct edit someone made in that environment.
+
+What users see is the top of the stack. That's why direct edits in Prod are so dangerous: they sit in the unmanaged layer, *above* every managed solution, and silently win over your next deployment. You import a new version, nothing changes, and you lose an afternoon figuring out why.
+
+You can check this yourself: in a solution, open any component, then **Advanced → See solution layers**. Get used to that screen. It answers "why isn't my change showing up?" more often than anything else.
+
+## Two more pieces that make deployments work
+
+**Connection references** were created for you when you built the flow inside the solution. A connection reference is a placeholder that says "this flow needs a Teams connection," without saying *whose*. When you import into a new environment, you're asked to pick or create the actual connection there. This is why flows built outside solutions are painful to move: they're tied directly to one person's connection.
+
+**Environment variables** do the same for values that differ between environments. A Teams channel, an email address, a SharePoint site URL, an API endpoint: in Dev you want your test channel, in Prod the real one. Instead of hard-coding the value in the flow, you create an environment variable in the solution and reference it. On import, you're asked for the value for that environment.
+
+Hard-coded values are the most common reason a solution "works in Dev but not in Test." If a value would change between environments, make it a variable.
+
+## Build it: ship Hello World to a second environment
+
+Let's do a real deployment. We'll fix one hard-coded value first, then move the whole solution to a "Test" environment.
+
+### 1. Create a second environment
+
+In the [Power Platform admin center](https://admin.powerplatform.microsoft.com), create another environment with a Dataverse database. With the Developer Plan you can usually create another developer environment. Name it something like *Hello World – Test*.
+
+If your company gave you a sandbox, ask whether you can have a second one, or pair up with someone and use theirs as the target.
+
+### 2. Replace the hard-coded recipient with an environment variable
+
+Our flow currently posts to a Teams chat with a recipient email typed directly into the step. Let's fix that.
+
+In your **Dev** environment, open **Solutions → Hello World → New → More → Environment variable**:
+
+- **Display name:** Greeting notify recipient
+- **Data type:** Text
+- **Current value:** your own email (this is Dev's value)
+
+Then open the flow, go to the **Post message in a chat or channel** step, and replace the typed recipient with the environment variable from dynamic content. Save, and run the test from the last post once more to make sure it still works.
+
+> Tip: use **Current value** for Dev's setting and leave **Default value** empty. Before you export, remove that current value *from the solution* (it stays in Dev, it just won't be packaged). Otherwise Dev's value ships inside the zip, and the target environment can quietly end up using it instead of asking you.
+
+### 3. Check what's in the solution
+
+Before exporting, look through the solution's components one last time:
+
+- Is everything you built in there? Anything created outside the solution won't move.
+- Is anything in there that *shouldn't* be? If you see Account with "All components," you added the whole table. Remove it, or re-add only the specific components you changed.
+
+Then use **Publish all customizations** so the latest version of everything gets exported.
+
+### 4. Export as managed
+
+**Solutions → Hello World → Export solution**.
+
+- Let it run the **check** (the solution checker flags common issues; worth reading, especially in flows).
+- **Version number:** bump it, e.g. `1.0.0.1` → `1.0.0.2`. Versions matter: they're how you tell deployments apart and how upgrades know they're newer.
+- **Export as:** **Managed**.
+
+You get a file like `HelloWorld_1_0_0_2_managed.zip`. That zip is your release.
+
+### 5. Import into Test
+
+Switch to your **Test** environment, go to **Solutions → Import solution**, and pick the zip.
+
+During import you'll be asked to:
+
+- **Set up connections** for each connection reference (Dataverse and Teams). Create them in this environment.
+- **Enter a value** for *Greeting notify recipient*. Use a different address than Dev if you can, so you can see the variable working.
+
+Import, then turn the flow on if it isn't already. (Flows sometimes import switched off, especially when connections are new.)
+
+### 6. Try it
+
+Open the Hello World App in **Test**, add a favorite greeting, and watch Teams. The message should go to the Test recipient, not your Dev one.
+
+Now try to edit the Greeting form in Test. You'll find you can't change most of it: it's managed. That's the system protecting you.
+
+### 7. Ship a change
+
+Back in **Dev**, make a small change: add a column to the Greeting table, say *Notes* (multiline text), and put it on the form. Publish, export managed with the next version (`1.0.0.3`), and import into Test. When asked, choose **Upgrade**, the default.
+
+Open the app in Test: *Notes* is there. That's the whole loop, and it's what you'll do on every project: **change in Dev → export managed → import into Test → verify → repeat for Prod.**
+
+## Doing it from the command line
+
+Clicking export and import gets old fast. The **Power Platform CLI** (`pac`) does the same from a terminal, which is the first step toward automating it.
+
+Sign in to an environment:
+
+```
+pac auth create --environment https://yourdev.crm.dynamics.com
+```
+
+Export the managed solution:
+
+```
+pac solution export --name HelloWorld --path ./HelloWorld_managed.zip --managed
+```
+
+Switch to the target environment and import:
+
+```
+pac auth create --environment https://yourtest.crm.dynamics.com
+pac solution import --path ./HelloWorld_managed.zip
+```
+
+You can also **unpack** a solution zip into individual files with `pac solution unpack` and commit them to Git. Then every change to your app shows up as a diff in source control, just like regular code. That's where real ALM starts.
+
+## Where to go next
+
+Once manual deployments make sense, these are the next steps up:
+
+1. **Power Platform Pipelines**: deployments built into the maker portal. You set up Dev → Test → Prod once, and makers can deploy with a button, with approvals if you want them.
+2. **Source control**: unpack your solution into Git so you have history, reviews and the ability to roll back. Newer environments also offer native Git integration for Dataverse solutions.
+3. **Azure DevOps or GitHub Actions**: the official Power Platform build tools and actions let you export, check, and deploy solutions automatically on every merge.
+4. **Segmenting solutions**: on bigger projects, teams split things into several solutions (data model, apps, flows, security) so they can be deployed independently.
+
+## Habits worth building now
+
+- **Never customize Test or Prod directly.** If something needs fixing, fix it in Dev and redeploy.
+- **One publisher, one prefix** for the whole project.
+- **Add only what you changed** to a solution, not entire standard tables.
+- **Use environment variables** for anything that differs between environments.
+- **Bump the version on every export**, so you always know what's deployed where.
+- **Check solution layers** when a change doesn't show up.
+
+That's ALM. Our little Greetings app now lives in two environments and can be updated safely, which is exactly how the big Dynamics 365 implementations work too, just with more solutions and more environments.
+
+Next time, I think it's finally time to write some code: **JavaScript on model-driven forms**, for when business rules aren't enough.
